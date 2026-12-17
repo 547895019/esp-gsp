@@ -1,0 +1,7 @@
+00000000 r bayer.0
+         U gsp_flip_card_draw
+         U gsp_kargb8888_glyph_a8
+         w gsp_kernel_rgb888_provider
+         U gsp_krgb565_glyph_a8
+00000000 T gsp_procedural_draw_extended
+         U gsp_soft_falloff

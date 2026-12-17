@@ -1,0 +1,5 @@
+00000000 T gsp_dirty_clip_visible
+00000000 T gsp_dirty_merge
+00000000 T gsp_dirty_merge_one
+00000000 T gsp_dirty_subtract
+         U memcpy

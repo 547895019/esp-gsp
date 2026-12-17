@@ -1,0 +1,7 @@
+         w esp_gsp_runtime_requirements_v1
+         U esp_log
+         U esp_log_timestamp
+         U gsp_bundle_get_entry
+         U gsp_container_find_section
+         U gsp_container_open
+00000000 T gsp_runtime_specialization_check_v1

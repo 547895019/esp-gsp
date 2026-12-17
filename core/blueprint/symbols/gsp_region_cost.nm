@@ -1,0 +1,11 @@
+         U __udivdi3
+00000000 t estimate_region.isra.0
+00000000 t gsp_command_state_matches_kind
+         U gsp_dirty_subtract
+00000000 T gsp_region_cost_model_init
+00000000 T gsp_region_cost_optimize
+00000000 T gsp_region_cost_optimize_with_scratch
+00000000 T gsp_region_cost_profile_region
+         U gsp_runtime_visible_image_fit
+         U gsp_scene_command_refs_in_region
+         U memcpy

@@ -1,0 +1,5 @@
+00000000 T gsp_text_edit_append
+00000000 T gsp_text_edit_backspace
+00000000 T gsp_text_edit_copy
+         U memmove
+         U strlen

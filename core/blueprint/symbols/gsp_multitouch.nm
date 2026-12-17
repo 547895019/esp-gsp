@@ -1,0 +1,4 @@
+         U __udivdi3
+00000000 T gsp_multitouch_cancel
+00000000 T gsp_multitouch_feed
+00000000 T gsp_multitouch_init

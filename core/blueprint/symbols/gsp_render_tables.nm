@@ -1,0 +1,4 @@
+00000000 R gsp_arc_sin_q15
+00000000 D gsp_argb8888_simd_enabled
+00000000 R gsp_sine_q16
+00000000 R gsp_soft_falloff

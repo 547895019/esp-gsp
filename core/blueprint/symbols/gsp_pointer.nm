@@ -1,0 +1,4 @@
+00000000 T gsp_pointer_cancel
+00000000 T gsp_pointer_feed
+00000000 T gsp_pointer_init
+         U memset

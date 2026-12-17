@@ -1,0 +1,10 @@
+         U gsp_present_compose
+         U gsp_transition_paint
+         U gsp_transition_paints_bands
+00000000 T gsp_transition_present_deinit
+00000000 T gsp_transition_present_init
+00000000 T gsp_transition_present_snaps
+         U memcpy
+         U memset
+00000000 t scratch_band_fill
+00000000 t transition_paint_fill

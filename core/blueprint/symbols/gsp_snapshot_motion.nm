@@ -1,0 +1,15 @@
+         U gsp_accel_sync
+         U gsp_accel_sync_rect
+         U gsp_accel_try_blend_argb8888
+         U gsp_accel_try_blit
+         U gsp_raster_render_transform_group
+00000000 T gsp_snapshot_motion_capture_group
+00000000 T gsp_snapshot_motion_init
+00000000 T gsp_snapshot_motion_paint
+00000000 T gsp_snapshot_motion_set_dim
+00000000 T gsp_snapshot_motion_set_progress
+00000000 T gsp_snapshot_motion_span
+         U gsp_transition_dim_format
+         U gsp_transition_segments
+         U memcpy
+00000000 t render_group_on_background

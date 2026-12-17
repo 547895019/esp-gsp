@@ -1,0 +1,7 @@
+         U __ctzsi2
+00000000 t check
+00000000 t decode
+00000000 R gsp_anim_spans_provider
+00000000 r lowest.0
+         U memcpy
+         U memmove

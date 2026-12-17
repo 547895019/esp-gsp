@@ -1,0 +1,11 @@
+00000000 r DEFAULT_POLICY
+         U __divdi3
+         U __moddi3
+00000000 T gsp_scroll_phys_claim
+00000000 T gsp_scroll_phys_configure
+00000000 T gsp_scroll_phys_drag
+00000000 T gsp_scroll_phys_fling
+00000000 T gsp_scroll_phys_press
+00000000 T gsp_scroll_phys_release
+00000000 T gsp_scroll_phys_tick
+         U memmove

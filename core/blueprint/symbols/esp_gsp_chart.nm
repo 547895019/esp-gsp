@@ -1,0 +1,14 @@
+         U __divdi3
+00000000 T esp_gsp_chart_append
+00000000 T esp_gsp_chart_apply_command
+00000000 T esp_gsp_chart_set_series
+         U esp_gsp_send_command
+         U free
+         U gsp_update_begin
+         U gsp_update_bind_i32
+         U gsp_update_cancel
+         U gsp_update_commit
+         U gsp_update_set_i32
+         U gsp_update_set_property_i32
+         U malloc
+         U memset

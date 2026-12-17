@@ -1,0 +1,12 @@
+         U esp_log
+         U esp_log_timestamp
+00000000 T gsp_codec_qoi_decode
+00000000 T gsp_codec_qoi_decode_region
+00000000 T gsp_codec_qoi_solid_rgb565
+00000000 T gsp_codec_qoi_validate
+         U memset
+00000000 t qoi_check_header
+00000000 t qoi_decode_area.part.0
+00000000 t qoi_store_native_run
+00000000 t qoi_walk
+00000000 t validate_destination

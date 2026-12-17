@@ -1,0 +1,14 @@
+         U esp_log
+         U esp_log_timestamp
+         U esp_timer_get_time
+00000000 T gsp_container_find_section
+00000000 T gsp_container_open
+00000000 T gsp_crc32
+00000000 T gsp_crc32_begin
+00000000 T gsp_crc32_end
+00000000 T gsp_crc32_feed
+00000000 r gsp_crc32_table
+00000000 t read_section
+         U vTaskDelay
+         U xPortInIsrContext
+         U xTaskGetSchedulerState

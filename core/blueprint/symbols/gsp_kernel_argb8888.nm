@@ -1,0 +1,15 @@
+00000000 t blend_span_const
+00000000 t fill_span_rgba
+         U gsp_accel_sync_rect
+00000000 T gsp_kargb8888_blend_pixel
+00000000 T gsp_kargb8888_clear
+00000000 T gsp_kargb8888_fill_horizontal_gradient
+00000000 T gsp_kargb8888_fill_rect
+00000000 T gsp_kargb8888_fill_round_rect
+00000000 T gsp_kargb8888_glyph_a8
+         U gsp_pie_blend_span_argb8888
+         U gsp_pie_fill_span_argb8888
+         U gsp_pie_glyph_a8_argb8888
+         U memset
+         U vPortClearInterruptMaskFromISR
+         U xPortSetInterruptMaskFromISR

@@ -1,0 +1,16 @@
+         U esp_log
+         U esp_log_timestamp
+00000000 T gsp_bundle_config_requirements
+00000000 T gsp_bundle_config_requirements_from_view
+00000000 T gsp_bundle_find
+00000000 T gsp_bundle_find_by_name
+00000000 T gsp_bundle_get_entry
+00000000 T gsp_bundle_open
+         U gsp_crc32
+         U gsp_crc32_begin
+         U gsp_crc32_end
+         U gsp_crc32_feed
+         w gsp_runtime_specialization_check_v1
+         U memset
+00000000 t read_entry.isra.0
+         U strlen

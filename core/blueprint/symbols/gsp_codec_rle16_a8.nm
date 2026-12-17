@@ -1,0 +1,7 @@
+         U esp_log
+         U esp_log_timestamp
+00000000 T gsp_codec_rle16_a8_decode
+00000000 T gsp_codec_rle16_a8_decode_region
+         U gsp_codec_rle16_decode_region
+         U memcpy
+         U memset

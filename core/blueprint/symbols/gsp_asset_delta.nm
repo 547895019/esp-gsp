@@ -1,0 +1,16 @@
+         U calloc
+00000000 t canvas_create
+         U free
+         U gsp_anim_surface_alloc
+00000000 T gsp_asset_canvas_release
+00000000 T gsp_asset_canvas_retain
+00000000 T gsp_asset_delta_apply
+00000000 T gsp_asset_delta_free
+00000000 T gsp_asset_delta_prepare
+00000000 T gsp_asset_delta_ready
+00000000 T gsp_asset_frame_prepare_jpeg
+         U gsp_codec_animation_patch_view
+         U gsp_codec_image_cache_decode
+         w gsp_codec_jpeg_provider
+         U gsp_image_layout_compute
+         U memcpy

@@ -1,0 +1,15 @@
+         U esp_log
+         U esp_log_timestamp
+         U gsp_action_get
+         U gsp_component_manager_activate
+         U gsp_component_manager_capture_set
+         U gsp_component_manager_capture_set_guarded
+         U gsp_component_manager_deactivate
+00000000 T gsp_component_route_press
+00000000 T gsp_component_route_resolve
+00000000 T gsp_component_route_resolve_property
+         U gsp_hit_enabled
+         U gsp_range_driver_capture
+         U gsp_update_begin
+         U gsp_update_cancel
+         U gsp_update_commit

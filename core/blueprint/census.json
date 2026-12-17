@@ -1,0 +1,704 @@
+{
+ "esp_gsp_anim": {
+  "dir": "src/ui",
+  "text": 11832,
+  "rodata": 469,
+  "bss": 0
+ },
+ "esp_gsp_api": {
+  "dir": "src/ui",
+  "text": 15926,
+  "rodata": 150,
+  "bss": 0
+ },
+ "esp_gsp_assets": {
+  "dir": "src/platform/esp_idf",
+  "text": 6720,
+  "rodata": 398,
+  "bss": 0
+ },
+ "esp_gsp_canvas": {
+  "dir": "src/ui",
+  "text": 16444,
+  "rodata": 1963,
+  "bss": 0
+ },
+ "esp_gsp_chart": {
+  "dir": "src/ui",
+  "text": 1224,
+  "rodata": 0,
+  "bss": 0
+ },
+ "esp_gsp_deployable": {
+  "dir": "src/ui",
+  "text": 6882,
+  "rodata": 323,
+  "bss": 0
+ },
+ "esp_gsp_diagnostics": {
+  "dir": "src/ui",
+  "text": 1038,
+  "rodata": 0,
+  "bss": 0
+ },
+ "esp_gsp_dropdown": {
+  "dir": "src/ui",
+  "text": 5950,
+  "rodata": 2,
+  "bss": 0
+ },
+ "esp_gsp_esp_lcd": {
+  "dir": "src/platform/esp_idf",
+  "text": 9948,
+  "rodata": 1487,
+  "bss": 0
+ },
+ "esp_gsp_extension": {
+  "dir": "src/ui",
+  "text": 882,
+  "rodata": 0,
+  "bss": 0
+ },
+ "esp_gsp_font_file": {
+  "dir": "src/runtime",
+  "text": 2250,
+  "rodata": 258,
+  "bss": 0
+ },
+ "esp_gsp_freetype": {
+  "dir": "src/ui",
+  "text": 3958,
+  "rodata": 2177,
+  "bss": 0
+ },
+ "esp_gsp_hooks": {
+  "dir": "src/ui",
+  "text": 12,
+  "rodata": 0,
+  "bss": 0
+ },
+ "esp_gsp_input": {
+  "dir": "src/ui",
+  "text": 22348,
+  "rodata": 1143,
+  "bss": 0
+ },
+ "esp_gsp_list": {
+  "dir": "src/ui",
+  "text": 21806,
+  "rodata": 1367,
+  "bss": 0
+ },
+ "esp_gsp_overlay": {
+  "dir": "src/ui",
+  "text": 1516,
+  "rodata": 0,
+  "bss": 0
+ },
+ "esp_gsp_rig": {
+  "dir": "src/ui",
+  "text": 17770,
+  "rodata": 238,
+  "bss": 0
+ },
+ "esp_gsp_text": {
+  "dir": "src/ui",
+  "text": 5522,
+  "rodata": 411,
+  "bss": 0
+ },
+ "esp_gsp_timeline": {
+  "dir": "src/ui",
+  "text": 18150,
+  "rodata": 97,
+  "bss": 0
+ },
+ "esp_gsp_ui": {
+  "dir": "src/ui",
+  "text": 10162,
+  "rodata": 1576,
+  "bss": 0
+ },
+ "esp_gsp_updates": {
+  "dir": "src/ui",
+  "text": 8720,
+  "rodata": 48,
+  "bss": 0
+ },
+ "esp_gsp_widget": {
+  "dir": "src/ui",
+  "text": 2860,
+  "rodata": 376,
+  "bss": 0
+ },
+ "gfx_eaf_dec": {
+  "dir": "src?",
+  "text": 10736,
+  "rodata": 2973,
+  "bss": 25
+ },
+ "gsp_accel": {
+  "dir": "src/accel",
+  "text": 3182,
+  "rodata": 2,
+  "bss": 420
+ },
+ "gsp_anim": {
+  "dir": "src/runtime",
+  "text": 6194,
+  "rodata": 920,
+  "bss": 0
+ },
+ "gsp_anim_deflate": {
+  "dir": "src/runtime",
+  "text": 1238,
+  "rodata": 198,
+  "bss": 0
+ },
+ "gsp_anim_eaf": {
+  "dir": "src/runtime",
+  "text": 11764,
+  "rodata": 713,
+  "bss": 0
+ },
+ "gsp_anim_spans": {
+  "dir": "src/runtime",
+  "text": 2804,
+  "rodata": 24,
+  "bss": 0
+ },
+ "gsp_app": {
+  "dir": "src/ui",
+  "text": 6400,
+  "rodata": 349,
+  "bss": 0
+ },
+ "gsp_asset_delta": {
+  "dir": "src/runtime",
+  "text": 2618,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_asset_file": {
+  "dir": "src/runtime",
+  "text": 2654,
+  "rodata": 136,
+  "bss": 0
+ },
+ "gsp_bidi": {
+  "dir": "src/font",
+  "text": 4844,
+  "rodata": 404,
+  "bss": 1
+ },
+ "gsp_boolean": {
+  "dir": "src/component/driver",
+  "text": 726,
+  "rodata": 28,
+  "bss": 0
+ },
+ "gsp_build_caps": {
+  "dir": "src/config",
+  "text": 10,
+  "rodata": 152,
+  "bss": 0
+ },
+ "gsp_bundle": {
+  "dir": "src/runtime",
+  "text": 1766,
+  "rodata": 278,
+  "bss": 0
+ },
+ "gsp_codec": {
+  "dir": "src?",
+  "text": 10390,
+  "rodata": 301,
+  "bss": 0
+ },
+ "gsp_codec_jpeg": {
+  "dir": "src/codec",
+  "text": 11372,
+  "rodata": 1332,
+  "bss": 44
+ },
+ "gsp_codec_png": {
+  "dir": "src/codec",
+  "text": 6444,
+  "rodata": 491,
+  "bss": 0
+ },
+ "gsp_codec_qoi": {
+  "dir": "src/codec",
+  "text": 3364,
+  "rodata": 82,
+  "bss": 0
+ },
+ "gsp_codec_rle16": {
+  "dir": "src/codec",
+  "text": 986,
+  "rodata": 110,
+  "bss": 0
+ },
+ "gsp_codec_rle16_a8": {
+  "dir": "src/codec",
+  "text": 1372,
+  "rodata": 121,
+  "bss": 0
+ },
+ "gsp_codec_rle32": {
+  "dir": "src/codec",
+  "text": 1326,
+  "rodata": 170,
+  "bss": 0
+ },
+ "gsp_component": {
+  "dir": "src/component",
+  "text": 3474,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_component_compat": {
+  "dir": "src/component",
+  "text": 370,
+  "rodata": 32,
+  "bss": 0
+ },
+ "gsp_component_manager": {
+  "dir": "src/component",
+  "text": 2048,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_component_route": {
+  "dir": "src/component",
+  "text": 940,
+  "rodata": 158,
+  "bss": 0
+ },
+ "gsp_config": {
+  "dir": "src/config",
+  "text": 4150,
+  "rodata": 8,
+  "bss": 344
+ },
+ "gsp_config_desc": {
+  "dir": "src?",
+  "text": 34,
+  "rodata": 5589,
+  "bss": 0
+ },
+ "gsp_container": {
+  "dir": "src/runtime",
+  "text": 1928,
+  "rodata": 5189,
+  "bss": 0
+ },
+ "gsp_context": {
+  "dir": "src/runtime",
+  "text": 6268,
+  "rodata": 1105,
+  "bss": 0
+ },
+ "gsp_decode_task": {
+  "dir": "src/runtime",
+  "text": 1780,
+  "rodata": 474,
+  "bss": 0
+ },
+ "gsp_dirty": {
+  "dir": "src/present",
+  "text": 2318,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_drawer": {
+  "dir": "src/component/driver",
+  "text": 1978,
+  "rodata": 28,
+  "bss": 0
+ },
+ "gsp_edge_alpha": {
+  "dir": "src/renderer",
+  "text": 6,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_esp_accel": {
+  "dir": "src/platform/esp_idf",
+  "text": 564,
+  "rodata": 197,
+  "bss": 0
+ },
+ "gsp_esp_accel_dma2d": {
+  "dir": "src/platform/esp_idf/accel",
+  "text": 2350,
+  "rodata": 307,
+  "bss": 3089
+ },
+ "gsp_esp_accel_ppa": {
+  "dir": "src/platform/esp_idf/accel",
+  "text": 6868,
+  "rodata": 423,
+  "bss": 154
+ },
+ "gsp_esp_lcd_canvas": {
+  "dir": "src/backend/esp_lcd",
+  "text": 2556,
+  "rodata": 20,
+  "bss": 0
+ },
+ "gsp_esp_lcd_display": {
+  "dir": "src/backend/esp_lcd",
+  "text": 2028,
+  "rodata": 213,
+  "bss": 0
+ },
+ "gsp_esp_runtime": {
+  "dir": "src/platform/esp_idf",
+  "text": 11180,
+  "rodata": 1408,
+  "bss": 0
+ },
+ "gsp_flip_card": {
+  "dir": "src/renderer",
+  "text": 3294,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_font_catalog": {
+  "dir": "src/runtime",
+  "text": 5720,
+  "rodata": 138,
+  "bss": 0
+ },
+ "gsp_frame_loop": {
+  "dir": "src/present",
+  "text": 3422,
+  "rodata": 174,
+  "bss": 0
+ },
+ "gsp_freetype": {
+  "dir": "src/runtime",
+  "text": 2574,
+  "rodata": 285,
+  "bss": 0
+ },
+ "gsp_gfb": {
+  "dir": "src/runtime",
+  "text": 2678,
+  "rodata": 463,
+  "bss": 0
+ },
+ "gsp_gradient_cache": {
+  "dir": "src/renderer",
+  "text": 1316,
+  "rodata": 16,
+  "bss": 0
+ },
+ "gsp_grb": {
+  "dir": "src/runtime",
+  "text": 2820,
+  "rodata": 1059,
+  "bss": 0
+ },
+ "gsp_gsb": {
+  "dir": "src/runtime",
+  "text": 22530,
+  "rodata": 5638,
+  "bss": 0
+ },
+ "gsp_image_cache": {
+  "dir": "src/runtime",
+  "text": 5524,
+  "rodata": 1152,
+  "bss": 0
+ },
+ "gsp_image_fit": {
+  "dir": "src/runtime",
+  "text": 2810,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_image_layout": {
+  "dir": "src/runtime",
+  "text": 182,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_image_memory": {
+  "dir": "src/runtime",
+  "text": 820,
+  "rodata": 8,
+  "bss": 160
+ },
+ "gsp_image_warp": {
+  "dir": "src/renderer",
+  "text": 10856,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_input": {
+  "dir": "src/runtime",
+  "text": 6368,
+  "rodata": 865,
+  "bss": 0
+ },
+ "gsp_instance": {
+  "dir": "src/runtime",
+  "text": 7248,
+  "rodata": 702,
+  "bss": 0
+ },
+ "gsp_kernel_argb8888": {
+  "dir": "src/renderer/kernel_argb8888",
+  "text": 7408,
+  "rodata": 12,
+  "bss": 0
+ },
+ "gsp_kernel_argb8888_pie": {
+  "dir": "src/renderer/kernel_argb8888",
+  "text": 120,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_kernel_rgb565": {
+  "dir": "src/renderer/kernel_rgb565",
+  "text": 43044,
+  "rodata": 74,
+  "bss": 214
+ },
+ "gsp_kernel_rgb565_pie": {
+  "dir": "src/renderer/kernel_rgb565",
+  "text": 4544,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_kernel_rgb888": {
+  "dir": "src/renderer/kernel_rgb888",
+  "text": 25662,
+  "rodata": 84,
+  "bss": 128
+ },
+ "gsp_kernel_rgb888_pie": {
+  "dir": "src/renderer/kernel_rgb888",
+  "text": 2704,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_list": {
+  "dir": "src/component/driver",
+  "text": 360,
+  "rodata": 28,
+  "bss": 0
+ },
+ "gsp_multitouch": {
+  "dir": "src/runtime",
+  "text": 690,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_overlay": {
+  "dir": "src/runtime",
+  "text": 1806,
+  "rodata": 118,
+  "bss": 0
+ },
+ "gsp_page_flow": {
+  "dir": "src/component/driver",
+  "text": 4844,
+  "rodata": 28,
+  "bss": 0
+ },
+ "gsp_pointer": {
+  "dir": "src/runtime",
+  "text": 1346,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_present_compose": {
+  "dir": "src/present",
+  "text": 300,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_present_transaction": {
+  "dir": "src/present",
+  "text": 802,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_procedural": {
+  "dir": "src/renderer",
+  "text": 14896,
+  "rodata": 546,
+  "bss": 0
+ },
+ "gsp_procedural_controls": {
+  "dir": "src/renderer",
+  "text": 1052,
+  "rodata": 56,
+  "bss": 0
+ },
+ "gsp_procedural_extended": {
+  "dir": "src/renderer",
+  "text": 1348,
+  "rodata": 16,
+  "bss": 0
+ },
+ "gsp_range": {
+  "dir": "src/component/driver",
+  "text": 272,
+  "rodata": 28,
+  "bss": 0
+ },
+ "gsp_reference": {
+  "dir": "src/renderer/reference",
+  "text": 53564,
+  "rodata": 1354,
+  "bss": 0
+ },
+ "gsp_region_cost": {
+  "dir": "src/present",
+  "text": 5504,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_render_effect": {
+  "dir": "src/renderer",
+  "text": 5286,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_render_tables": {
+  "dir": "src/renderer",
+  "text": 0,
+  "rodata": 803,
+  "bss": 0
+ },
+ "gsp_renderer": {
+  "dir": "src/renderer",
+  "text": 43966,
+  "rodata": 509,
+  "bss": 1
+ },
+ "gsp_repeater": {
+  "dir": "src/runtime",
+  "text": 3818,
+  "rodata": 212,
+  "bss": 0
+ },
+ "gsp_runtime_specialization": {
+  "dir": "src/runtime",
+  "text": 920,
+  "rodata": 231,
+  "bss": 0
+ },
+ "gsp_scroll_blit_gate": {
+  "dir": "src/present",
+  "text": 1626,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_scroll_phys": {
+  "dir": "src/runtime",
+  "text": 2240,
+  "rodata": 32,
+  "bss": 0
+ },
+ "gsp_snapshot_motion": {
+  "dir": "src/effect",
+  "text": 2864,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_stack_view": {
+  "dir": "src/component/driver",
+  "text": 1162,
+  "rodata": 28,
+  "bss": 0
+ },
+ "gsp_swipe_kinetics": {
+  "dir": "src/runtime",
+  "text": 3330,
+  "rodata": 36,
+  "bss": 0
+ },
+ "gsp_text": {
+  "dir": "src/font",
+  "text": 6564,
+  "rodata": 69,
+  "bss": 0
+ },
+ "gsp_text_edit": {
+  "dir": "src/runtime",
+  "text": 566,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_transform": {
+  "dir": "src/runtime",
+  "text": 4392,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_transition": {
+  "dir": "src/effect",
+  "text": 3876,
+  "rodata": 147,
+  "bss": 0
+ },
+ "gsp_transition_compose": {
+  "dir": "src/effect",
+  "text": 1696,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_transition_policy": {
+  "dir": "src/effect",
+  "text": 452,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_transition_present": {
+  "dir": "src/present",
+  "text": 810,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_update": {
+  "dir": "src/runtime",
+  "text": 23786,
+  "rodata": 2146,
+  "bss": 4
+ },
+ "gsp_value_drag": {
+  "dir": "src/runtime",
+  "text": 474,
+  "rodata": 16,
+  "bss": 0
+ },
+ "gsp_vector": {
+  "dir": "src/renderer",
+  "text": 8958,
+  "rodata": 24,
+  "bss": 0
+ },
+ "gsp_viewport_snap": {
+  "dir": "src/effect",
+  "text": 19080,
+  "rodata": 412,
+  "bss": 0
+ },
+ "gsp_viewport_track": {
+  "dir": "src/component",
+  "text": 1324,
+  "rodata": 0,
+  "bss": 0
+ },
+ "gsp_widget": {
+  "dir": "src/widget",
+  "text": 974,
+  "rodata": 66,
+  "bss": 0
+ }
+}

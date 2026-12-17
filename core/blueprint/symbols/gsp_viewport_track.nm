@@ -1,0 +1,10 @@
+         U __udivdi3
+         U gsp_kinetic_settle_duration_with_policy
+         U gsp_kinetic_settle_tangent
+00000000 T gsp_viewport_track_begin_drag
+00000000 T gsp_viewport_track_begin_kinetic_settle
+00000000 T gsp_viewport_track_begin_settle
+00000000 T gsp_viewport_track_begin_settle_eased
+00000000 T gsp_viewport_track_choose_second
+00000000 T gsp_viewport_track_drag
+00000000 T gsp_viewport_track_tick

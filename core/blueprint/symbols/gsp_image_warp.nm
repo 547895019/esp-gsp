@@ -1,0 +1,7 @@
+         U __divdi3
+         U __moddi3
+         U __udivdi3
+00000000 T gsp_image_warp_draw
+00000000 t gsp_rot_bilinear_edge_a8_cold
+         U gsp_sine_q16
+00000000 t warp_displacement

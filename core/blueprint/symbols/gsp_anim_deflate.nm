@@ -1,0 +1,12 @@
+         U esp_log
+         U esp_log_timestamp
+00000000 t frame_source
+00000000 R gsp_anim_deflate_provider
+         U gsp_anim_surface_alloc
+         U heap_caps_aligned_alloc
+         U heap_caps_get_total_size
+         U memset
+00000000 t open_workspace
+00000000 t release_workspace
+         U tinfl_decompress
+00000000 t validate

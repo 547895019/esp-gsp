@@ -1,0 +1,7 @@
+         U __divdi3
+         U gsp_accel_sync_rect
+         U gsp_arc_sin_q15
+00000000 T gsp_flip_card_draw
+         w gsp_kernel_rgb888_provider
+         U gsp_krgb565_fill_rect
+         U gsp_procedural_shadow

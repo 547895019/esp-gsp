@@ -1,0 +1,10 @@
+         U __divdi3
+00000000 t boolean_cancel
+00000000 t boolean_tick
+00000000 R gsp_boolean_driver
+00000000 T gsp_boolean_driver_target
+00000000 T gsp_boolean_driver_toggle
+00000000 T gsp_boolean_track_tween_decode
+         U gsp_component_manager_deactivate
+         U gsp_update_set_toggle_frame
+         U gsp_update_toggle_reverse

@@ -1,0 +1,14 @@
+00000000 T esp_gsp_record_dropdown_error
+00000000 T esp_gsp_record_update_apply_error
+00000000 T esp_gsp_record_update_error
+00000000 t esp_gsp_record_update_error.part.0
+00000000 T esp_gsp_update_error_stats
+         U gsp_component_compat_property_key
+         U gsp_component_find
+         U gsp_component_set
+         U gsp_component_set_property
+         U gsp_update_begin
+         U gsp_update_cancel
+         U memcpy
+         U memset
+00000000 t publish_update_error

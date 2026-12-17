@@ -1,0 +1,12 @@
+00000000 W esp_gsp_hook_action
+00000000 W esp_gsp_hook_app_created
+00000000 W esp_gsp_hook_app_destroying
+00000000 W esp_gsp_hook_canvas_result
+00000000 W esp_gsp_hook_render_error
+00000000 W esp_gsp_hook_scene_changed
+00000000 T gsp_default_hook_action
+00000000 T gsp_default_hook_app_created
+00000000 T gsp_default_hook_app_destroying
+00000000 T gsp_default_hook_canvas_result
+00000000 T gsp_default_hook_render_error
+00000000 T gsp_default_hook_scene_changed

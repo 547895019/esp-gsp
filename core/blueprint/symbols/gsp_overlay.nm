@@ -1,0 +1,13 @@
+         U esp_log
+         U esp_log_timestamp
+00000000 T gsp_overlay_clear
+00000000 T gsp_overlay_deinit
+00000000 T gsp_overlay_init
+00000000 T gsp_overlay_push_fill_rect
+00000000 T gsp_overlay_push_glyph_a8
+00000000 T gsp_overlay_push_round_rect
+00000000 T gsp_overlay_set_paint_after
+         U gsp_runtime_add_dirty
+         U gsp_runtime_bump_revision
+         U gsp_runtime_dirty_capacity_ok
+00000000 t overlay_push

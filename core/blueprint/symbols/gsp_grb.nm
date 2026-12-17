@@ -1,0 +1,10 @@
+         U esp_log
+         U esp_log_timestamp
+         w gsp_anim_deflate_provider
+         w gsp_anim_spans_provider
+         U gsp_container_find_section
+         U gsp_container_open
+00000000 T gsp_resource_bundle_open
+00000000 T gsp_resource_find
+         w gsp_vector_provider
+00000000 t is_known_grb_section

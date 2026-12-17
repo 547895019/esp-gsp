@@ -1,0 +1,10 @@
+         w gsp_kernel_rgb888_provider
+         U gsp_krgb565_dim
+         U gsp_krgb565_dim_copy
+00000000 T gsp_transition_compose
+00000000 T gsp_transition_compose_format
+00000000 T gsp_transition_compose_progress_format
+00000000 T gsp_transition_dim_format
+00000000 T gsp_transition_fade_through_black_step
+00000000 T gsp_transition_segments
+         U memcpy

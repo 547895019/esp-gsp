@@ -1,0 +1,8 @@
+         U gsp_procedural_draw
+         U gsp_procedural_draw_extended
+00000000 R gsp_procedural_provider
+00000000 r limits.0
+00000000 t procedural_draw_command
+00000000 t procedural_draw_controlled
+00000000 t procedural_parameter_limit
+00000000 t procedural_resolve

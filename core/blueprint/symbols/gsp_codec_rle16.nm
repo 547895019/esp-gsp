@@ -1,0 +1,7 @@
+         U esp_log
+         U esp_log_timestamp
+00000000 T gsp_codec_rle16_decode
+00000000 T gsp_codec_rle16_decode_region
+00000000 t gsp_codec_rle_walk.constprop.0
+         U memcpy
+00000000 t rle16_decode_area

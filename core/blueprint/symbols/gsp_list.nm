@@ -1,0 +1,11 @@
+         U __moddi3
+         U free
+00000000 T gsp_list_cyclic_normalize
+00000000 R gsp_list_driver
+         U gsp_repeater_deinit
+         U gsp_repeater_set_scroll
+         U gsp_scroll_phys_tick
+00000000 t list_busy
+00000000 t list_cancel
+00000000 t list_deactivate
+00000000 t list_tick

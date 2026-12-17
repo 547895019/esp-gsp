@@ -1,0 +1,7 @@
+         U gsp_instance_bounds
+         U gsp_render_effect_apply_geometry
+00000000 T gsp_scroll_blit_gate_allow
+00000000 T gsp_scroll_blit_scene_foreground
+00000000 T gsp_scroll_blit_scene_foreground_any
+         U gsp_transform_resolve
+         U gsp_transform_resolve_command_memo

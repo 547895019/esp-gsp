@@ -1,0 +1,14 @@
+00000000 r DEFAULT_POLICY
+         U __divdi3
+         U __udivdi3
+00000000 T gsp_kinetic_settle_duration
+00000000 T gsp_kinetic_settle_duration_with_policy
+00000000 T gsp_kinetic_settle_tangent
+00000000 T gsp_swipe_kinetics_configure
+00000000 T gsp_swipe_kinetics_reset
+00000000 T gsp_swipe_kinetics_sample
+00000000 T gsp_swipe_kinetics_settle_begin
+00000000 T gsp_swipe_kinetics_settle_step
+00000000 T gsp_swipe_kinetics_velocity
+         U memmove
+         U memset

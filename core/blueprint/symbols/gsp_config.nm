@@ -1,0 +1,15 @@
+00000000 t config_value_dynamic
+         U esp_gsp_build_caps
+         U esp_gsp_config_desc
+00000000 t esp_gsp_config_overrides_valid
+00000000 t esp_gsp_effective_config_set.part.0.isra.0
+         U esp_gsp_project_config
+00000000 T gsp_config_resolve
+00000000 T gsp_platform_config_acquire
+00000000 T gsp_platform_config_release
+         U memset
+00000000 b s_platform_config
+00000000 d s_platform_lock
+00000000 b s_platform_users
+         U vPortExitCriticalMultiCore
+         U xPortEnterCriticalTimeout

@@ -1,0 +1,59 @@
+         U __udivdi3
+         U esp_log
+         U esp_log_timestamp
+         U esp_timer_get_time
+         U free
+         U gsp_accel_try_scale
+         U gsp_codec_qoi_decode
+         U gsp_codec_qoi_decode_region
+         U gsp_codec_rle16_a8_decode
+         U gsp_codec_rle16_a8_decode_region
+         U gsp_codec_rle16_decode
+         U gsp_codec_rle16_decode_region
+         U gsp_codec_rle32_decode
+         U gsp_codec_rle32_decode_region
+         U gsp_image_buffer_alloc
+         U gsp_image_buffer_free
+         U gsp_image_layout_compute
+         U heap_caps_calloc
+         U heap_caps_get_total_size
+         U malloc
+         U memcpy
+         U memset
+         U realloc
+         U vPortExitCriticalMultiCore
+         U xPortEnterCriticalTimeout
+         w gsp_codec_jpeg_provider
+         w gsp_codec_png_provider
+00000000 00000082 t checkpoint_clock_rebase
+00000000 00000848 t codec_image_cache_decode_with_stats
+00000000 0000007e t codec_workspace_clear
+00000000 00000440 t decode_to_surface_with_stats
+00000000 00000026 t decoded_pixel_bytes
+00000000 0000009a T gsp_codec_animation_patch_view
+00000000 0000000a T gsp_codec_decode_region
+00000000 0000009a T gsp_codec_decode_region_resume
+00000000 0000000a T gsp_codec_decode_to_surface
+00000000 0000025a T gsp_codec_image_cache_decode
+00000000 0000003a T gsp_codec_image_cache_extent
+00000000 000005d4 T gsp_codec_image_cache_prepare
+00000000 00000022 T gsp_codec_image_cache_release
+00000000 000000bc T gsp_codec_probe_geometry_unusable
+00000000 00000026 T gsp_codec_region_decoder
+00000000 00000044 T gsp_codec_region_decoder_context_deinit
+00000000 00000042 T gsp_codec_region_decoder_reuse
+00000000 00000012 T gsp_codec_release_scratch
+00000000 00000056 T gsp_codec_scale_coordinate
+00000000 00000304 T gsp_codec_scale_row
+00000000 000001f2 T gsp_codec_scale_software
+00000000 00000018 T gsp_codec_stats_accumulator_init
+00000000 0000000e T gsp_codec_stats_merge
+00000000 000001a2 t gsp_codec_stats_merge.part.0
+00000000 0000007a T gsp_codec_stats_snapshot
+00000000 0000022e T gsp_image_probe
+00000000 0000014e t region_decoder_decode
+00000000 00000024 t region_decoder_probe
+00000000 00000020 t region_decoder_release
+00000000 0000042a t reusable_region_decoder_decode
+00000000 00000024 t reusable_region_decoder_release
+00000000 00000008 d s_codec_stats_lock

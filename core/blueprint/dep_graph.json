@@ -1,0 +1,583 @@
+{
+ "esp_gsp_anim": {
+  "gsp_update": 13,
+  "gsp_anim": 5,
+  "esp_gsp_text": 3,
+  "esp_gsp_timeline": 3,
+  "esp_gsp_widget": 3,
+  "gsp_transform": 2,
+  "esp_gsp_ui": 1,
+  "esp_gsp_api": 1,
+  "gsp_render_tables": 1,
+  "gsp_boolean": 1,
+  "gsp_codec": 1,
+  "gsp_component_manager": 1,
+  "gsp_instance": 1
+ },
+ "esp_gsp_api": {
+  "gsp_component": 8,
+  "gsp_update": 6,
+  "gsp_app": 3,
+  "esp_gsp_text": 2,
+  "esp_gsp_ui": 2,
+  "gsp_page_flow": 2,
+  "gsp_stack_view": 2,
+  "gsp_transform": 2,
+  "esp_gsp_diagnostics": 1,
+  "esp_gsp_canvas": 1,
+  "gsp_codec": 1,
+  "gsp_component_compat": 1,
+  "gsp_component_manager": 1,
+  "gsp_drawer": 1
+ },
+ "esp_gsp_assets": {
+  "gsp_asset_delta": 5,
+  "gsp_asset_file": 4,
+  "esp_gsp_canvas": 2,
+  "esp_gsp_api": 1,
+  "gsp_container": 1
+ },
+ "esp_gsp_canvas": {
+  "gsp_update": 12,
+  "gsp_image_cache": 5,
+  "gsp_instance": 4,
+  "gsp_image_memory": 3,
+  "esp_gsp_list": 2,
+  "gsp_asset_delta": 2,
+  "esp_gsp_extension": 2,
+  "esp_gsp_api": 1,
+  "esp_gsp_input": 1,
+  "esp_gsp_widget": 1,
+  "gsp_context": 1,
+  "gsp_codec": 1
+ },
+ "esp_gsp_chart": {
+  "gsp_update": 6,
+  "esp_gsp_api": 1
+ },
+ "esp_gsp_deployable": {
+  "gsp_bundle": 3,
+  "gsp_container": 2,
+  "gsp_gsb": 1
+ },
+ "esp_gsp_diagnostics": {
+  "gsp_component": 3,
+  "gsp_update": 2,
+  "gsp_component_compat": 1
+ },
+ "esp_gsp_dropdown": {
+  "gsp_update": 7,
+  "esp_gsp_text": 3,
+  "gsp_component": 2,
+  "esp_gsp_overlay": 1,
+  "esp_gsp_diagnostics": 1,
+  "esp_gsp_ui": 1,
+  "esp_gsp_api": 1,
+  "esp_gsp_input": 1,
+  "gsp_app": 1
+ },
+ "esp_gsp_esp_lcd": {
+  "gsp_esp_lcd_display": 17,
+  "gsp_esp_runtime": 17,
+  "gsp_app": 12,
+  "gsp_transition": 6,
+  "gsp_accel": 3,
+  "gsp_esp_accel": 2,
+  "gsp_viewport_snap": 2,
+  "esp_gsp_input": 1,
+  "gsp_frame_loop": 1,
+  "gsp_esp_lcd_canvas": 1
+ },
+ "esp_gsp_extension": {
+  "esp_gsp_hooks": 12,
+  "esp_gsp_api": 1
+ },
+ "esp_gsp_font_file": {
+  "gsp_font_catalog": 4
+ },
+ "esp_gsp_freetype": {
+  "gsp_freetype": 3,
+  "gsp_context": 2,
+  "gsp_text": 1,
+  "gsp_update": 1
+ },
+ "esp_gsp_input": {
+  "gsp_update": 12,
+  "gsp_page_flow": 8,
+  "esp_gsp_anim": 7,
+  "gsp_swipe_kinetics": 6,
+  "esp_gsp_list": 5,
+  "gsp_input": 5,
+  "gsp_drawer": 5,
+  "gsp_stack_view": 5,
+  "gsp_transform": 5,
+  "esp_gsp_text": 4,
+  "esp_gsp_timeline": 4,
+  "gsp_component_manager": 4,
+  "gsp_scroll_phys": 4,
+  "gsp_component_route": 3,
+  "gsp_multitouch": 3,
+  "gsp_pointer": 3,
+  "esp_gsp_ui": 2,
+  "esp_gsp_dropdown": 2,
+  "gsp_boolean": 2,
+  "esp_gsp_extension": 2,
+  "gsp_text_edit": 2,
+  "gsp_app": 2,
+  "esp_gsp_overlay": 1,
+  "gsp_component": 1,
+  "gsp_repeater": 1
+ },
+ "esp_gsp_list": {
+  "esp_gsp_canvas": 7,
+  "gsp_repeater": 7,
+  "gsp_update": 7,
+  "gsp_transform": 4,
+  "gsp_instance": 3,
+  "gsp_widget": 3,
+  "esp_gsp_overlay": 2,
+  "esp_gsp_ui": 2,
+  "esp_gsp_input": 2,
+  "gsp_component_manager": 2,
+  "gsp_scroll_phys": 2,
+  "gsp_viewport_snap": 2,
+  "esp_gsp_api": 1,
+  "esp_gsp_text": 1,
+  "gsp_component": 1,
+  "gsp_context": 1,
+  "gsp_list": 1,
+  "gsp_text": 1
+ },
+ "esp_gsp_overlay": {
+  "gsp_overlay": 7,
+  "gsp_update": 3,
+  "esp_gsp_list": 2,
+  "gsp_context": 1,
+  "gsp_text": 1
+ },
+ "esp_gsp_rig": {
+  "gsp_update": 5,
+  "esp_gsp_api": 1,
+  "esp_gsp_input": 1,
+  "esp_gsp_timeline": 1,
+  "gsp_render_tables": 1
+ },
+ "esp_gsp_text": {
+  "gsp_update": 7,
+  "esp_gsp_dropdown": 1,
+  "esp_gsp_overlay": 1,
+  "esp_gsp_api": 1,
+  "esp_gsp_input": 1,
+  "gsp_context": 1,
+  "gsp_gfb": 1,
+  "gsp_text_edit": 1,
+  "gsp_text": 1
+ },
+ "esp_gsp_timeline": {
+  "gsp_update": 10,
+  "esp_gsp_anim": 2,
+  "esp_gsp_rig": 1,
+  "esp_gsp_api": 1,
+  "esp_gsp_input": 1
+ },
+ "esp_gsp_ui": {
+  "esp_gsp_input": 12,
+  "esp_gsp_timeline": 6,
+  "gsp_update": 6,
+  "esp_gsp_anim": 5,
+  "esp_gsp_dropdown": 5,
+  "gsp_component_manager": 5,
+  "gsp_context": 5,
+  "esp_gsp_list": 4,
+  "esp_gsp_diagnostics": 3,
+  "gsp_component": 3,
+  "esp_gsp_canvas": 2,
+  "esp_gsp_rig": 2,
+  "esp_gsp_text": 2,
+  "gsp_bundle": 2,
+  "gsp_config": 2,
+  "gsp_build_caps": 1,
+  "esp_gsp_chart": 1,
+  "gsp_config_desc": 1,
+  "esp_gsp_overlay": 1,
+  "esp_gsp_widget": 1,
+  "gsp_anim": 1,
+  "gsp_boolean": 1,
+  "gsp_drawer": 1,
+  "gsp_list": 1,
+  "gsp_multitouch": 1,
+  "gsp_page_flow": 1,
+  "gsp_range": 1,
+  "gsp_stack_view": 1
+ },
+ "esp_gsp_updates": {
+  "gsp_update": 10,
+  "esp_gsp_ui": 3,
+  "gsp_app": 3,
+  "gsp_component": 2,
+  "gsp_image_cache": 2,
+  "esp_gsp_text": 1,
+  "esp_gsp_api": 1,
+  "esp_gsp_canvas": 1,
+  "esp_gsp_input": 1,
+  "gsp_context": 1
+ },
+ "esp_gsp_widget": {
+  "gsp_widget": 10,
+  "esp_gsp_text": 6,
+  "esp_gsp_canvas": 1,
+  "esp_gsp_api": 1,
+  "esp_gsp_ui": 1,
+  "gsp_context": 1
+ },
+ "gsp_anim": {
+  "gsp_update": 6,
+  "gsp_codec": 2,
+  "gsp_codec_qoi": 2
+ },
+ "gsp_anim_deflate": {
+  "gsp_anim": 1
+ },
+ "gsp_anim_eaf": {
+  "gsp_anim": 5,
+  "gsp_update": 4,
+  "gsp_codec": 1,
+  "gsp_container": 1
+ },
+ "gsp_app": {
+  "esp_gsp_canvas": 5,
+  "esp_gsp_input": 5,
+  "esp_gsp_timeline": 5,
+  "esp_gsp_ui": 4,
+  "esp_gsp_anim": 3,
+  "esp_gsp_rig": 3,
+  "gsp_context": 3,
+  "gsp_component_manager": 2,
+  "gsp_multitouch": 2,
+  "esp_gsp_dropdown": 1,
+  "esp_gsp_overlay": 1,
+  "esp_gsp_text": 1,
+  "gsp_codec": 1,
+  "esp_gsp_extension": 1,
+  "gsp_freetype": 1,
+  "gsp_image_cache": 1,
+  "gsp_overlay": 1,
+  "gsp_config": 1,
+  "gsp_pointer": 1,
+  "gsp_update": 1
+ },
+ "gsp_asset_delta": {
+  "gsp_codec": 2,
+  "gsp_anim": 1,
+  "gsp_image_layout": 1
+ },
+ "gsp_asset_file": {
+  "gsp_container": 3,
+  "gsp_grb": 2,
+  "gsp_codec": 1
+ },
+ "gsp_boolean": {
+  "gsp_update": 2,
+  "gsp_component_manager": 1
+ },
+ "gsp_bundle": {
+  "gsp_container": 4
+ },
+ "gsp_codec": {
+  "gsp_codec_qoi": 2,
+  "gsp_codec_rle16_a8": 2,
+  "gsp_codec_rle16": 2,
+  "gsp_codec_rle32": 2,
+  "gsp_image_memory": 2,
+  "gsp_accel": 1,
+  "gsp_image_layout": 1
+ },
+ "gsp_codec_jpeg": {
+  "gsp_image_memory": 4,
+  "gsp_codec": 3
+ },
+ "gsp_codec_png": {
+  "gsp_image_memory": 2,
+  "gsp_codec": 1
+ },
+ "gsp_codec_rle16_a8": {
+  "gsp_codec_rle16": 1
+ },
+ "gsp_component": {
+  "gsp_update": 15,
+  "gsp_component_compat": 2,
+  "gsp_gsb": 1
+ },
+ "gsp_component_manager": {
+  "gsp_update": 1
+ },
+ "gsp_component_route": {
+  "gsp_component_manager": 4,
+  "gsp_update": 3,
+  "gsp_input": 2,
+  "gsp_range": 1
+ },
+ "gsp_config": {
+  "gsp_build_caps": 1,
+  "gsp_config_desc": 1
+ },
+ "gsp_context": {
+  "gsp_update": 10,
+  "gsp_codec": 9,
+  "gsp_image_cache": 7,
+  "gsp_bundle": 2,
+  "gsp_gfb": 2,
+  "gsp_image_memory": 2,
+  "gsp_codec_qoi": 1,
+  "gsp_font_catalog": 1,
+  "gsp_instance": 1,
+  "gsp_render_effect": 1,
+  "gsp_grb": 1,
+  "gsp_gsb": 1,
+  "gsp_transform": 1
+ },
+ "gsp_decode_task": {
+  "gsp_image_cache": 5
+ },
+ "gsp_drawer": {
+  "gsp_viewport_track": 6,
+  "gsp_transform": 2,
+  "gsp_component_manager": 1
+ },
+ "gsp_esp_accel": {
+  "gsp_esp_accel_dma2d": 5,
+  "gsp_accel": 4,
+  "gsp_esp_accel_ppa": 1
+ },
+ "gsp_esp_accel_dma2d": {
+  "gsp_esp_accel": 1
+ },
+ "gsp_esp_accel_ppa": {
+  "gsp_esp_accel_dma2d": 6,
+  "gsp_esp_accel": 1
+ },
+ "gsp_esp_lcd_display": {
+  "gsp_viewport_snap": 8,
+  "gsp_frame_loop": 4,
+  "gsp_esp_lcd_canvas": 4,
+  "gsp_transition_present": 3
+ },
+ "gsp_esp_runtime": {
+  "gsp_app": 21,
+  "gsp_decode_task": 10,
+  "esp_gsp_input": 2,
+  "esp_gsp_canvas": 1,
+  "esp_gsp_text": 1,
+  "esp_gsp_api": 1,
+  "gsp_dirty": 1,
+  "esp_gsp_extension": 1,
+  "gsp_image_cache": 1
+ },
+ "gsp_flip_card": {
+  "gsp_accel": 1,
+  "gsp_render_tables": 1,
+  "gsp_kernel_rgb565": 1,
+  "gsp_procedural": 1
+ },
+ "gsp_font_catalog": {
+  "gsp_container": 3,
+  "gsp_bundle": 2,
+  "gsp_gfb": 2
+ },
+ "gsp_frame_loop": {
+  "gsp_region_cost": 3,
+  "gsp_update": 3,
+  "gsp_scroll_blit_gate": 3,
+  "gsp_dirty": 2,
+  "gsp_renderer": 2,
+  "gsp_present_transaction": 1
+ },
+ "gsp_gfb": {
+  "gsp_container": 2
+ },
+ "gsp_gradient_cache": {
+  "gsp_accel": 1
+ },
+ "gsp_grb": {
+  "gsp_container": 2
+ },
+ "gsp_gsb": {
+  "gsp_container": 2
+ },
+ "gsp_image_cache": {
+  "gsp_image_layout": 1
+ },
+ "gsp_image_fit": {
+  "gsp_render_tables": 1
+ },
+ "gsp_image_warp": {
+  "gsp_render_tables": 1
+ },
+ "gsp_input": {
+  "gsp_update": 6,
+  "gsp_transform": 2,
+  "gsp_render_effect": 1
+ },
+ "gsp_instance": {
+  "gsp_update": 3,
+  "gsp_transform": 1
+ },
+ "gsp_kernel_argb8888": {
+  "gsp_kernel_argb8888_pie": 3,
+  "gsp_accel": 1
+ },
+ "gsp_kernel_rgb565": {
+  "gsp_kernel_rgb565_pie": 9,
+  "gsp_accel": 6,
+  "gsp_render_tables": 2
+ },
+ "gsp_kernel_rgb888": {
+  "gsp_kernel_rgb888_pie": 9,
+  "gsp_accel": 6,
+  "gsp_render_tables": 2
+ },
+ "gsp_list": {
+  "gsp_repeater": 2,
+  "gsp_scroll_phys": 1
+ },
+ "gsp_overlay": {
+  "gsp_update": 3
+ },
+ "gsp_page_flow": {
+  "gsp_update": 5,
+  "gsp_viewport_track": 5,
+  "gsp_transform": 2,
+  "gsp_component_manager": 1
+ },
+ "gsp_present_compose": {
+  "gsp_present_transaction": 1
+ },
+ "gsp_procedural": {
+  "gsp_kernel_rgb565": 3,
+  "gsp_render_tables": 2,
+  "gsp_kernel_argb8888": 2,
+  "gsp_renderer": 2,
+  "gsp_accel": 1
+ },
+ "gsp_procedural_controls": {
+  "gsp_procedural": 1,
+  "gsp_procedural_extended": 1
+ },
+ "gsp_procedural_extended": {
+  "gsp_flip_card": 1,
+  "gsp_kernel_argb8888": 1,
+  "gsp_kernel_rgb565": 1,
+  "gsp_render_tables": 1
+ },
+ "gsp_range": {
+  "gsp_update": 2,
+  "gsp_value_drag": 2,
+  "gsp_component_manager": 1
+ },
+ "gsp_reference": {
+  "gsp_render_effect": 7,
+  "gsp_transform": 4,
+  "gsp_image_cache": 3,
+  "gsp_render_tables": 2,
+  "gsp_image_fit": 2,
+  "gsp_instance": 1,
+  "gsp_update": 1
+ },
+ "gsp_region_cost": {
+  "gsp_dirty": 1,
+  "gsp_update": 1,
+  "gsp_gsb": 1
+ },
+ "gsp_renderer": {
+  "gsp_kernel_rgb565": 13,
+  "gsp_render_effect": 8,
+  "gsp_kernel_argb8888": 6,
+  "gsp_transform": 5,
+  "gsp_accel": 2,
+  "gsp_image_cache": 2,
+  "gsp_image_fit": 2,
+  "gsp_render_tables": 1,
+  "gsp_instance": 1,
+  "gsp_update": 1
+ },
+ "gsp_repeater": {
+  "gsp_instance": 8,
+  "gsp_update": 2,
+  "gsp_transform": 1
+ },
+ "gsp_runtime_specialization": {
+  "gsp_container": 2,
+  "gsp_bundle": 1
+ },
+ "gsp_scroll_blit_gate": {
+  "gsp_transform": 2,
+  "gsp_instance": 1,
+  "gsp_render_effect": 1
+ },
+ "gsp_snapshot_motion": {
+  "gsp_accel": 4,
+  "gsp_transition_compose": 2,
+  "gsp_renderer": 1
+ },
+ "gsp_stack_view": {
+  "gsp_transform": 2,
+  "gsp_viewport_track": 2,
+  "gsp_component_manager": 1
+ },
+ "gsp_text": {
+  "gsp_gfb": 3,
+  "gsp_update": 1
+ },
+ "gsp_transform": {
+  "gsp_update": 4,
+  "gsp_instance": 1,
+  "gsp_render_effect": 1
+ },
+ "gsp_transition": {
+  "gsp_snapshot_motion": 4,
+  "gsp_transition_compose": 4,
+  "gsp_accel": 3,
+  "gsp_renderer": 1,
+  "gsp_update": 1,
+  "gsp_transition_policy": 1
+ },
+ "gsp_transition_compose": {
+  "gsp_kernel_rgb565": 2
+ },
+ "gsp_transition_present": {
+  "gsp_transition": 2,
+  "gsp_present_compose": 1
+ },
+ "gsp_update": {
+  "gsp_transform": 5,
+  "gsp_render_effect": 4,
+  "gsp_image_fit": 2,
+  "gsp_render_tables": 1,
+  "gsp_dirty": 1,
+  "gsp_grb": 1
+ },
+ "gsp_vector": {
+  "gsp_kernel_rgb565": 2,
+  "gsp_image_cache": 1,
+  "gsp_render_tables": 1
+ },
+ "gsp_viewport_snap": {
+  "gsp_renderer": 6,
+  "gsp_transform": 6,
+  "gsp_accel": 4,
+  "gsp_update": 4,
+  "gsp_snapshot_motion": 4,
+  "gsp_dirty": 1,
+  "gsp_instance": 1,
+  "gsp_present_compose": 1,
+  "gsp_transition_compose": 1
+ },
+ "gsp_viewport_track": {
+  "gsp_swipe_kinetics": 2
+ },
+ "gsp_widget": {
+  "gsp_instance": 10,
+  "gsp_update": 1,
+  "gsp_text": 1
+ }
+}

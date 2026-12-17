@@ -1,0 +1,10 @@
+         U gsp_component_manager_deactivate
+00000000 R gsp_range_driver
+00000000 T gsp_range_driver_capture
+         U gsp_update_set_i32
+         U gsp_update_set_property_i32
+         U gsp_value_drag_init
+         U gsp_value_drag_value
+00000000 t range_cancel
+00000000 t range_event
+00000000 t stage_position

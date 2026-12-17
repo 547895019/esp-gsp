@@ -1,0 +1,13 @@
+         U __divdi3
+00000000 t apply_effect_phase
+00000000 T gsp_render_effect_apply
+00000000 T gsp_render_effect_apply_geometry
+00000000 T gsp_render_effect_apply_hit_geometry
+00000000 T gsp_render_effect_apply_image_rotation
+00000000 T gsp_render_effect_apply_image_tint
+00000000 T gsp_render_effect_apply_line_endpoints
+00000000 T gsp_render_effect_apply_non_position
+00000000 T gsp_render_effect_apply_position
+00000000 T gsp_render_effect_apply_vector_morph
+00000000 T gsp_render_value_mode_apply
+00000000 t read_effect_state

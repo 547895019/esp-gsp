@@ -1,0 +1,9 @@
+00000022 T gsp_pie_blend_span_rgb888
+000001b4 T gsp_pie_blit_argb8888_rgb888
+0000057c T gsp_pie_blit_argb8888_rgb888_premul
+000007fc T gsp_pie_blit_argb8888_rgb888_premul_unaligned
+0000038e T gsp_pie_blit_argb8888_rgb888_unaligned
+000000de T gsp_pie_blit_const_alpha_rgb888
+00000144 T gsp_pie_blit_const_alpha_rgb888_unaligned
+00000002 T gsp_pie_fill_span_rgb888
+00000002 T gsp_pie_glyph_a8_rgb888
