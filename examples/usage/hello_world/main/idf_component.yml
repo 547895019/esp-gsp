@@ -2,3 +2,4 @@ dependencies:
   idf: '>=6.0'
   espressif/esp-gsp:
     version: ==1.12.2
+    override_path: ../../../..   # recon: local checkout (core/ + RECON_CORE)

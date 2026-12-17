@@ -102,11 +102,7 @@ int gsp_image_probe(const uint8_t *data, uint32_t len,
 /* Snapshot: out must be a >=128B buffer; returns &s_codec_stats_lock
  * (non-NULL on success, NULL only when out==NULL). src may be NULL. */
 void *gsp_codec_stats_snapshot(gsp_codec_stats_t *src, void *out);
-/* part.0 worker: dst stats + a raw 128B blob (blob[k] <-> counters[k]). */
-void gsp_codec_stats_merge_part_0(gsp_codec_stats_t *dst, const uint32_t *blob);
 void gsp_codec_stats_merge(gsp_codec_stats_t *dst, const uint32_t *src);
-/* fmt 0 →2, 1 →3, 2 →4, 3 →4, 7 →2, else 0 (bytes per pixel) */
-int decoded_pixel_bytes(int fmt);
 
 /* ------------------------------------------------------------------ */
 /* Extern hooks into the JPEG / PNG / accel CUs (not reconstructed    */
@@ -139,11 +135,10 @@ extern long  gsp_image_layout_compute(long fmt, long w, long h, long flag,
 extern long  gsp_image_buffer_alloc(long type, long bytes);
 extern void  gsp_image_buffer_free(void *ptr);
 
-/* FreeRTOS/ESP port critical-section entries (stats accumulator guard).  */
-/* Lock ABI: ref passes a volatile lock object (8B spinlock in .sdata);
- * declare the parameter volatile-qualified so the calls stay warning-clean. */
-extern void *xPortEnterCriticalTimeout(volatile void *lock, long timeout);
-extern void  vPortExitCriticalMultiCore(volatile void *lock);
+/* Critical-section pair: portENTER_CRITICAL/portEXIT_CRITICAL come from the
+ * IDF FreeRTOS headers (or freertos_shim.h under GSP_RECON_FREERTOS_SHIM);
+ * the expansion is core-count dependent and matches the two archive shapes —
+ * see the note in src/codec/gsp_codec.c. */
 
 #ifdef __cplusplus
 }

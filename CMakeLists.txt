@@ -269,6 +269,23 @@ elseif(CONFIG_ESP_GSP_PREBUILT_COMPONENT)
         list(APPEND gsp_priv_requires espressif__esp_new_jpeg)
     endif()
 endif()
+
+# recon: compile the reconstructed core CUs from core/ instead of taking the
+# same-named members from the prebuilt archive.  The component library is
+# linked before gsp_prebuilt, so these definitions win and the archive
+# members are never pulled in (first definition wins at static-link time).
+if(CONFIG_ESP_GSP_RECON_CORE)
+    list(APPEND gsp_srcs
+        "core/src/codec/gsp_codec.c"
+        "core/src/codec/gsp_codec_qoi.c"
+        "core/src/codec/gsp_codec_rle16.c"
+        "core/src/codec/gsp_codec_rle16_a8.c"
+        "core/src/codec/gsp_codec_rle32.c"
+        "core/src/config/gsp_build_caps.c"
+        "core/src/config/gsp_config_desc.c"
+        "core/src/config/gsp_config.c")
+    list(APPEND gsp_priv_include_dirs "core/priv_include" "core/src/config")
+endif()
 if(NOT ESP_GSP_BUILD_PREBUILT AND NOT gsp_use_prebuilt)
     list(APPEND gsp_srcs "adapters/esp_idf/esp_gsp_idf_touch.c")
 endif()

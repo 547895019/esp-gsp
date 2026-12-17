@@ -22,6 +22,19 @@
 #include <malloc.h>
 #include <stdio.h>
 
+/* Critical-section pair for the stats lock.  In an IDF build the real
+ * FreeRTOS headers expand portENTER_CRITICAL/portEXIT_CRITICAL per core
+ * count — the two shapes the archive objects reference across targets:
+ *   SMP   (s31/p4/h4): xPortEnterCriticalTimeout(mux,-1) / vPortExitCriticalMultiCore(mux)
+ *   unicore (c2/c3/c5/c6): vPortEnterCritical() / vPortExitCritical()   (mux discarded)
+ * The standalone shim mirrors the SMP expansion used by the esp32s31 ref. */
+#ifdef GSP_RECON_FREERTOS_SHIM
+#include "freertos_shim.h"
+#else
+#include "freertos/FreeRTOS.h"
+#include "freertos/portmacro.h"
+#endif
+
 /* esp_timer_get_time reference (used in image_cache_prepare timing) */
 extern int64_t esp_timer_get_time(void);
 
@@ -55,10 +68,13 @@ extern int gsp_codec_rle32_decode_region(const gsp_image_t *img,
 /* Statics                                                            */
 /* ------------------------------------------------------------------ */
 
-/* .sdata.s_codec_stats_lock — 8-byte spinlock object (spin+owner word,
- * FreeRTOS port lock ABI), guarded by the port lock enter/exit pair in the
- * stats merge/snapshot paths.  ref nm shows st_size = 8. */
-static volatile uint64_t s_codec_stats_lock;
+/* .sdata.s_codec_stats_lock — 8-byte portMUX spinlock (owner + count),
+ * guarded by portENTER_CRITICAL/portEXIT_CRITICAL in the stats merge/snapshot
+ * paths.  ref nm shows st_size = 8 with initial bytes ffff3fb3 00000000
+ * (SPINLOCK_FREE owner, zero count) = portMUX_INITIALIZER_UNLOCKED.  On a
+ * unicore target the port macros discard the mux and the object is elided,
+ * exactly as in the c2/c3/c5/c6 archive objects. */
+static portMUX_TYPE s_codec_stats_lock = portMUX_INITIALIZER_UNLOCKED;
 
 /* Provider slots live in separate CUs (jpeg/png, hybrid-linked).  They are
  * accessed through fixed slot offsets; keep them as opaque object slots. */
@@ -130,11 +146,12 @@ static int  decode_to_surface_with_stats(const gsp_image_t *img,
 static void codec_workspace_clear(codec_workspace_t *ws);
 __attribute__((noinline)) static int codec_image_cache_decode_with_stats(
     uint32_t *stats, gsp_image_t *img, gsp_surface_t *dst);
-static int  gsp_codec_decode_region_resume(const gsp_image_t *img,
+int  gsp_codec_decode_region_resume(const gsp_image_t *img,
                                            const gsp_region_rect_t *rect,
                                            gsp_surface_t *dst, void *checkpoint);
-void checkpoint_clock_rebase(void *ckpt);
-void gsp_codec_stats_merge_part_0(gsp_codec_stats_t *dst, const uint32_t *blob);
+static int  decoded_pixel_bytes(int fmt);
+static void checkpoint_clock_rebase(void *ckpt);
+static void gsp_codec_stats_merge_part_0(gsp_codec_stats_t *dst, const uint32_t *blob);
 static void stats_u64_add(uint32_t *st, long slot, uint64_t v);
 long gsp_codec_scale_software(uint8_t *dstbuf, long dw, long dh, long dstride,
                               const uint8_t *srcbuf, long sw, long sh,
@@ -738,7 +755,7 @@ int gsp_codec_image_cache_decode(gsp_codec_stats_t *stats, gsp_image_t *img,
 
 /* decoded_pixel_bytes — ref-exact branch order (13 insns, 0x26).
  * Kept noinline: ref call sites reach it via PLT (out-of-line). */
-__attribute__((noinline)) int decoded_pixel_bytes(int fmt)
+static __attribute__((noinline)) int decoded_pixel_bytes(int fmt)
 {
     if ((unsigned)fmt > 3u) {
         return (fmt == 7) ? 2 : 0;
@@ -770,10 +787,10 @@ void gsp_codec_stats_accumulator_init(gsp_codec_stats_t *st)
     memset(st->counters, 0, 128);
 }
 
-__attribute__((noinline)) void gsp_codec_stats_merge_part_0(gsp_codec_stats_t *dst, const uint32_t *blob)
+static __attribute__((noinline)) void gsp_codec_stats_merge_part_0(gsp_codec_stats_t *dst, const uint32_t *blob)
 {
     uint32_t *c = dst->counters;
-    xPortEnterCriticalTimeout(&s_codec_stats_lock, -1);
+    portENTER_CRITICAL(&s_codec_stats_lock);
     /* u64 carry pairs at k = 2,4,6,8,22,28 (all 8-byte aligned); k=1 and k=27 are
      * never merged (blob[1]/blob[27] are not read either). */
     c[0] += blob[0];
@@ -800,7 +817,7 @@ __attribute__((noinline)) void gsp_codec_stats_merge_part_0(gsp_codec_stats_t *d
     *(uint64_t *)&c[28] += *(const uint64_t *)&blob[28];
     c[30] += blob[30];
     c[31] += blob[31];
-    vPortExitCriticalMultiCore(&s_codec_stats_lock);
+    portEXIT_CRITICAL(&s_codec_stats_lock);
 }
 
 void gsp_codec_stats_merge(gsp_codec_stats_t *dst, const uint32_t *src)
@@ -811,6 +828,9 @@ void gsp_codec_stats_merge(gsp_codec_stats_t *dst, const uint32_t *src)
     if (src == NULL) {
         return;
     }
+    /* ref: tail-jump into part.0; part.0 leaves dst in a0 (its store loop
+     * indexes through a0 and the exit-lock is a tail call that does not
+     * touch a0), so dst is the emergent return value. */
     gsp_codec_stats_merge_part_0(dst, src);
 }
 
@@ -826,7 +846,7 @@ void *gsp_codec_stats_snapshot(gsp_codec_stats_t *src, void *out)
     if (src == NULL) {
         return out;
     }
-    xPortEnterCriticalTimeout(&s_codec_stats_lock, -1);
+    portENTER_CRITICAL(&s_codec_stats_lock);
     uint32_t *o = (uint32_t *)out;
     const uint32_t *s = &src->counters[0];
     for (int k = 0; k < 32; k += 4) {
@@ -839,7 +859,17 @@ void *gsp_codec_stats_snapshot(gsp_codec_stats_t *src, void *out)
         o[k + 2] = c;
         o[k + 3] = d;
     }
-    vPortExitCriticalMultiCore(&s_codec_stats_lock);
+    portEXIT_CRITICAL(&s_codec_stats_lock);
+    /* ref (dual-core s31/p4/h4): explicit `return &s_codec_stats_lock` — the
+     * lock address is kept live across the copy loop and moved into a0 right
+     * before the tail-jump to vPortExitCriticalMultiCore(lock).
+     * ref (single-core c2/c3/c5/c6): the lock variable is eliminated entirely
+     * (no lock symbol in the object) and the success path materialises no
+     * return value, so a0 is whatever the copy loop last loaded. No single
+     * source shape reproduces both (verified: `return out` breaks the
+     * dual-core return, `return &lock` keeps the lock on single-core). We
+     * match the dual-core shape; on single-core the only deviation is that
+     * the unused 8-byte lock survives. No archive caller reads this value. */
     return (void *)&s_codec_stats_lock;
 }
 
@@ -975,7 +1005,7 @@ long gsp_codec_scale_software(uint8_t *dstbuf, long dw, long dh, long dstride,
 
 /* region decoder small fns ------------------------------------------- */
 
-int region_decoder_probe(const void *self, const gsp_image_t *img)
+static int region_decoder_probe(const void *self, const gsp_image_t *img)
 {
     if (img == NULL) {
         return 0;
@@ -987,7 +1017,7 @@ int region_decoder_probe(const void *self, const gsp_image_t *img)
     return (((REGION_DECODABLE_MASK >> codec) & 1) - 1u) & 0xfffffff3u;
 }
 
-void region_decoder_release(void *self, void **slotp)
+static void region_decoder_release(void *self, void **slotp)
 {
     (void)self;
     if (slotp == NULL) {
@@ -1107,10 +1137,13 @@ int gsp_codec_decode_region_resume(const gsp_image_t *img,
     case 5:
         return gsp_codec_qoi_decode_region(img, rect, dst, checkpoint);
     default:
-        printf("W (%lu) gsp_codec: resume not supported for codec %d\n",
-               (unsigned long)esp_log_timestamp(), img->codec, dst->stride);
-        /* dst->stride is an extra vararg the format does not consume; the
-         * ref esp_log call passes it too (shape parity, runtime no-op). */
+        /* ref .L245: ts -> esp_log(2, tag, "...codec=%u resource_id=%u\n", ts,
+         * tag, img->codec, img->id) -> -13.  (printf is never referenced by
+         * the archive object; the earlier printf shape was a recon error.) */
+        static const char tag[] = "gsp_codec";
+        esp_log(2, tag,
+                "W (%lu) %s: No region decoder for codec: codec=%u resource_id=%u\n",
+                (unsigned long)esp_log_timestamp(), tag, img->codec, img->id);
         return -13;
     }
 }
@@ -1163,7 +1196,9 @@ int gsp_codec_animation_patch_view(gsp_image_t *img, void *out)
 
 /* checkpoint clock rebase --------------------------------------------- */
 
-void checkpoint_clock_rebase(void *ckpt)
+/* ref keeps this as a standalone local function (not inlined at its single
+ * call site in region_decoder_decode). */
+static __attribute__((noinline)) void checkpoint_clock_rebase(void *ckpt)
 {
     /* Rank the eight valid timestamps against a snapshot before incrementing. */
     uint32_t *base = *(uint32_t **)((char *)ckpt + 12);

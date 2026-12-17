@@ -1,9 +1,9 @@
          U __udivdi3
-00000000 00000084 T checkpoint_clock_rebase
+00000000 00000084 t checkpoint_clock_rebase
 00000000 00000712 t codec_image_cache_decode_with_stats
 00000000 00000060 t codec_workspace_clear
 00000000 0000047c t decode_to_surface_with_stats
-00000000 00000026 T decoded_pixel_bytes
+00000000 00000026 t decoded_pixel_bytes
          U esp_log
          U esp_log_timestamp
          U esp_timer_get_time
@@ -11,7 +11,7 @@
          U gsp_accel_try_scale
 00000000 00000098 T gsp_codec_animation_patch_view
 00000000 0000000a T gsp_codec_decode_region
-00000000 0000009c t gsp_codec_decode_region_resume
+00000000 000000a2 T gsp_codec_decode_region_resume
 00000000 0000000a T gsp_codec_decode_to_surface
 00000000 00000282 T gsp_codec_image_cache_decode
 00000000 00000044 T gsp_codec_image_cache_extent
@@ -38,7 +38,7 @@
 00000000 0000013a T gsp_codec_scale_software
 00000000 00000018 T gsp_codec_stats_accumulator_init
 00000000 00000016 T gsp_codec_stats_merge
-00000000 00000168 T gsp_codec_stats_merge_part_0
+00000000 00000168 t gsp_codec_stats_merge_part_0
 00000000 00000080 T gsp_codec_stats_snapshot
          U gsp_image_buffer_alloc
          U gsp_image_buffer_free
@@ -49,13 +49,13 @@
          U malloc
          U memcpy
          U memset
-         U printf
          U realloc
 00000000 00000172 t region_decoder_decode
-00000000 00000022 T region_decoder_probe
-00000000 00000020 T region_decoder_release
+00000000 00000022 t region_decoder_probe
+00000000 00000020 t region_decoder_release
 00000000 0000040a t reusable_region_decoder_decode
 00000000 00000020 t reusable_region_decoder_release
-00000000 00000008 b s_codec_stats_lock
+00000000 00000008 d s_codec_stats_lock
+00000000 0000000a r tag.0
          U vPortExitCriticalMultiCore
          U xPortEnterCriticalTimeout

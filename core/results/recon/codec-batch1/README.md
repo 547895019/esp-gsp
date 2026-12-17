@@ -4,15 +4,20 @@
 
 ## 还原产物
 
-`src/codec/gsp_codec.c` + `priv_include/gsp_codec_priv.h`（统一单 TU，24 个 T 符号与 ref 符号集一致）
+`src/codec/gsp_codec.c` + `priv_include/gsp_codec_priv.h`（统一单 TU；全局 T 符号集与 U 符号集均与 ref 一致，
+local `t` 集仅差编译器生成的 `.part.0` 命名与一个 `scale_row.part.0` 克隆）
 
 ## 编译命令（复现 mine）
+
+在 `core/` 下执行。裸编译必须带 `-DGSP_RECON_FREERTOS_SHIM -Isrc/config`（独立 FreeRTOS shim；IDF 构建则
+用真实 FreeRTOS 头，锁宏 `portENTER_CRITICAL/portEXIT_CRITICAL` 按核数自动展开）。Unicorn 差分只能跑这个
+裸对象——IDF 默认 march 带 `zcb/zcmt/xesploop`，Unicorn 2.1.4 未实现，会在首条指令 `UC_ERR_EXCEPTION`。
 
 ```bash
 TOOL=$HOME/.espressif/tools/riscv32-esp-elf/esp-16.1.0_20260609/riscv32-esp-elf/bin
 $TOOL/riscv32-esp-elf-gcc -c -O2 -ffunction-sections -fdata-sections -fno-lto \
-  -std=gnu2x -mabi=ilp32f -march=rv32imafc_zicsr_zifencei \
-  -I. -Ipriv_include src/codec/gsp_codec.c -o gsp_codec_unified.o
+  -std=gnu2x -mabi=ilp32f -march=rv32imafc_zicsr_zifencei -DGSP_RECON_FREERTOS_SHIM \
+  -I. -Ipriv_include -Isrc/config src/codec/gsp_codec.c -o gsp_codec_unified.o
 ```
 
 ## 差分验证方法
@@ -33,18 +38,21 @@ ref/mine 双对象同输入执行，比对 A0、stub 调用序列（trace）、�
 | h6_extracted.py | 1214 | scale（scale_row.part.0 拆分适配） |
 | h_cache_extracted.py | 2441 | cache 生命周期 prepare/decode/release/probe/geometry |
 
-## 尺寸对照（nm -S，part 折叠）
+## 尺寸对照（nm -S，part 折叠：`X` + `X.part.0` 相加）
 
-OK=18 / DIFF=14（全部定性，不再追）：
-decode_with_stats -310、scale_software -184、part.0 -58、stats_merge +8、snapshot +6（GCC16 保留
-memset 返回值重载）、region_decoder_decode +36、image_cache_decode +40、d2sws +60、extent +10、
-workspace_clear -30、prepare -36、reuse +8、reusable_decode -32、reusable_release -4。
+对象按最终源码重编后 OK=10 / DIFF=20（共 30，两侧函数集合对齐；全部定性，不再追）：
+decode_with_stats -310、scale_software -184、stats_merge -50、prepare -36、reusable_decode -32、
+workspace_clear -30、reusable_release -4、patch_view -2、scale_coordinate -2、scale_row -2、image_probe -2、
+region_decoder_probe -2；decode_to_surface_with_stats +60、region_decoder_decode +36、image_cache_decode +40、
+decode_region_resume +8、image_cache_extent +10、region_decoder_reuse +8、stats_snapshot +6、rebase +2。
 均为旧编译器 4 组交错调度 / seqz-or 合并 / memset 省略等形状差，语义等价（差分零行为分歧证实）。
 
 ## 本轮修复的 6 处真语义错（均有差分/反汇编证据）
 
 1. `gsp_codec_stats_snapshot`：out==NULL → 返回 src（a0 透传）；src==NULL → 返回 out（非 &lock）；
-   成功路径返回 `&s_codec_stats_lock`（`volatile uint64_t`，8B，.sdata）
+   成功路径返回 `&s_codec_stats_lock`（`volatile uint64_t`，8B，.sdata）。**单/双核 ref 语义不同**：
+   双核（s31/p4/h4）显式返回 &lock；单核（c2/c3/c5/c6）lock 变量被消除、成功路径无返回值物化（a0 未定义）。
+   无单一源码可同时复现（`return out` 破坏双核、`return &lock` 使单核多出 lock 符号），取双核形态。
 2. `gsp_codec_image_cache_extent`：实为 **4 参** `(unused_a0, img, out, a3)`，jpeg 转发 `(img,out,a3)`，
    无参数交换（首参丢弃）
 3. `gsp_codec_animation_patch_view`：len 门限 `<= 3` 拒（ref `bgeu 3,len`）
@@ -57,3 +65,23 @@ workspace_clear -30、prepare -36、reuse +8、reusable_decode -32、reusable_re
 
 `python3 harness/h_cache_extracted.py` 等，各脚本内对象路径指向本目录 `../prebuilt_gsp_codec.o`
 与 `../gsp_codec_unified.o`（如指向 /tmp 需 repoint，见各文件末行）。
+
+## 第六轮：跨芯片回归（2026-12-17，s31/c5/c6 共 21/21 套件 PASS）
+
+| 芯片 | 核数 | ref march / ABI | 对象 | raw | h0 | h3 | h4 | h6 | h_cache | aux |
+|---|---|---|---|---|---|---|---|---|---|---|
+| esp32s31 | 双核 | rv32imafc + xesploop/xespv2 / ilp32f | 裸 shim（ref arch） | 2688 | 2048 | 1600 | 4017 | 1214 | 对称 | 137（含返回 &lock） |
+| esp32c5 | 单核 | rv32imac / **ilp32（soft-float）** | IDF 真实头 | 2688 | 2048 | 1600 | 4017 | 1214 | 对称 | 137 |
+| esp32c6 | 单核 | rv32imac / ilp32 | IDF 真实头 | 2688 | 2048 | 1600 | 4017 | 1214 | 对称 | 137 |
+
+- **源码零芯片条件**。U 集与全局 T 集在三个芯片上均与各自 ref 完全一致（三芯片 ref 的全局 T 集也相同）。
+  唯一跨芯片 ABI 差异是锁 API 随核数变（双核 `xPortEnterCriticalTimeout(lock,-1)`+`vPortExitCriticalMultiCore(lock)`，
+  单核无参 `vPortEnterCritical/vPortExitCritical`），源码写 IDF 锁宏自动展开。
+- h4 ref 与 IDF h4 march（`rv32imafcb_zicsr_zifencei_xespdsp`）完全一致；p4/s31 ref **无 zbb**，与 IDF 6.2 默认
+  `rv32imafcb` 不同。h4 `gsp_image_probe` 的 `rev8` 折叠、c5/c6 的尺寸差均为编译器 march 差异。
+- 单核 aux 对 `stats_snapshot`/`stats_merge` 跳过返回值字段（单核 ref 该值未定义）。
+- **static 化必须配 `noinline`**：`checkpoint_clock_rebase` 改 static 后 GCC 16.1 完全内联、符号消失，h4 套件装载失败。
+  只比全局 T/U 抓不到，local `t` 集也必须比。
+
+**遗留**：h4/p4 主套件受 Unicorn march 限制未跑（仅 U/T 集核对）；s31 与 p4 的 `gsp_codec_qoi` 差异未定性；
+esp32/esp32s3（Xtensa）未做。c2≡c3、p4≡p4_rev_less_v3≡s31（除 qoi）。

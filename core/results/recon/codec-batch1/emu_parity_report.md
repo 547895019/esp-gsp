@@ -39,3 +39,23 @@ CO5300 QSPI 480×480 虚拟屏 + CST9220 触摸）渲染输出与闭源基线**�
   证明为抖动，剩余 1 帧依赖形态定性（位置/宽度/抗锯齿形态与已证抖动帧同类），非严格证明。
   hello_world 仅含一张静态场景图 + 进度条，codec 路径在 emu 层只覆盖静态图解码一次；
   codec 全函数集的行为等价由 Unicorn 差分（12,213 次）承担，emu 对拍为端到端兜底。
+
+## 第二轮：CMake 正式接入路径（2026-12-17，CONFIG_ESP_GSP_RECON_CORE）
+
+还原源码改为由 `esp-gsp/CMakeLists.txt` 在组件内编译（`CONFIG_ESP_GSP_RECON_CORE=y`，不再经
+/tmp hybrid 链接行）；固件 `merged-s31-reconcore.bin`（IDF 默认 -Og，sha 51603ac3…）。
+
+| 判据 | 结果 |
+|---|---|
+| 对基线逐字节 | **24/26**（帧 24/25 差异，均 rows[240..261] 进度条带） |
+| 掩码进度条带 | **26/26** |
+| 帧集合包含（每帧在基线两次运行 52 帧中有逐字节相同帧） | **26/26，零 odd 帧** |
+| 对上一轮 hybrid 链接版 | 掩码 26/26（两条接入路径图像区一致） |
+
+本轮严格判据全部通过，不再依赖形态定性。同时验证 esp32c3（单核）构建链接通过——锁 API 改为
+IDF `portENTER_CRITICAL/portEXIT_CRITICAL` 后按核数自动展开（s31→Timeout/MultiCore，
+c3→无参 vPortEnterCritical），与 ref 两种归档形态一致。
+
+顺带修复还原真错：`gsp_codec_decode_region_resume` default 分支原用 `printf`（ref 对象无此
+U 符号），实际为 `esp_log(2, tag, "W (%lu) %s: No region decoder for codec: codec=%u
+resource_id=%u\n", ts, tag, codec, img->id)`。

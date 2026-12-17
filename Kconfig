@@ -18,6 +18,16 @@ config ESP_GSP_PREBUILT_COMPONENT
         Kconfig controls; project runtime defaults remain configurable through
         the consumer-side bridge.
 
+config ESP_GSP_RECON_CORE
+    bool "Compile reconstructed core CUs from source (core/)"
+    default n
+    help
+        Rebuild the codec (gsp_codec, qoi, rle16, rle16_a8, rle32) and config
+        (gsp_build_caps, gsp_config_desc, gsp_config) translation units from
+        the reconstructed sources under core/ instead of taking the
+        same-named members from the prebuilt archive. The component library
+        is linked before the archive, so these definitions win.
+
 comment "Start with defaults: GSPC derives authored scene capacities"
 comment "Board and PSRAM capabilities come from ESP-IDF/BSP"
 
