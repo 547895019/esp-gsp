@@ -83,5 +83,27 @@ decode_region_resume +8、image_cache_extent +10、region_decoder_reuse +8、sta
 - **static 化必须配 `noinline`**：`checkpoint_clock_rebase` 改 static 后 GCC 16.1 完全内联、符号消失，h4 套件装载失败。
   只比全局 T/U 抓不到，local `t` 集也必须比。
 
-**遗留**：h4/p4 主套件受 Unicorn march 限制未跑（仅 U/T 集核对）；s31 与 p4 的 `gsp_codec_qoi` 差异未定性；
-esp32/esp32s3（Xtensa）未做。c2≡c3、p4≡p4_rev_less_v3≡s31（除 qoi）。
+**遗留**：h4/p4 主套件受 Unicorn march 限制未跑（仅 U/T 集核对）；
+esp32/esp32s3（Xtensa）未做。c2≡c3、p4≡p4_rev_less_v3≡s31。
+
+## 遗留收口（2026-12-18）
+
+### s31 vs p4 差异定性（原"除 qoi"结论修正）
+
+全量 objdump 逐 CU 对比（1666 CU）：**1631 条指令流逐字节相同**，35 个 CU 有差异
+（qoi 族 8 个 + blit/span/blend/accel/ppa/krgb 族 27 个）；无任何一方独有符号，
+差异集助记符并集仅多 `nop`（p4）。
+
+- 形态一（压缩分支对齐）：p4 在 `.L` 标签前多填 `0001`（c.nop）2 字节对齐填充 →
+  分支目标整体错位 → 上游 B/C 指令 offset 编码连锁变化（如 s31 `04e61b63 bne …5e` ↔
+  p4 `04e61d63 bne …62`），函数尺寸 +4~86 字节。qoi 族 8 个 CU 全属此形态。
+- 形态二（芯片地址常量折叠）：`fill_span` 的范围判断 s31 `lui 0xd2000` vs
+  p4 `lui 0xafef8`——同一句 `(addr < limit)` 的不同立即数（s31 与 p4 的 PSRAM/外设
+  地址窗口不同）。b/c 判断逻辑逐指令同构，仅常量与分支编码不同。
+- **无指令选择差异、无 Zbb/Zba 使用差异、无符号差异、无语义差异。** 差异根因是
+  编译器按芯片 march 的 2/4 字节指令取舍与 chip-specific 常量折叠。还原源码不
+  需要 per-chip 条件；Xtensa（esp32/s3）e2e 已由 esp-emu 帧对拍补证
+  （见 `codec-batch1/emu-anim/` 与主会话记录：qoi fmt7 alpha 平面修复 + min byte
+  diff = 0）。
+
+`legacy 结论 "p4≡p4_rev_less_v3≡s31（除 qoi）"` 以本节为准。

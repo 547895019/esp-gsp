@@ -743,7 +743,10 @@ static int qoi_decode_area(const gsp_image_t *img, uint16_t x, uint16_t y,
             uint8_t *alpha_row = NULL;
 
             if (kind == 1) {
-                alpha_row = cursor + dst->base_px + alpha_off;
+                /* alpha plane is absolute (dst->buf + base_px + row*span);
+                 * cursor-relative math overflows the buffer by
+                 * (h-1)*(stride) bytes (esp-emu benchmark crash root). */
+                alpha_row = dst->buf + dst->base_px + alpha_off;
             }
             if (qoi_walk(&ctx, skip, NULL, NULL, kind, bpp) != 0) {
                 return -2;
