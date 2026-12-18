@@ -271,21 +271,22 @@ elseif(CONFIG_ESP_GSP_PREBUILT_COMPONENT)
 endif()
 
 # recon: compile the reconstructed core CUs from core/ instead of taking the
-# same-named members from the prebuilt archive.  The component library is
-# linked before gsp_prebuilt, so these definitions win and the archive
-# members are never pulled in (first definition wins at static-link time).
-if(CONFIG_ESP_GSP_RECON_CORE)
-    list(APPEND gsp_srcs
-        "core/src/codec/gsp_codec.c"
-        "core/src/codec/gsp_codec_qoi.c"
-        "core/src/codec/gsp_codec_rle16.c"
-        "core/src/codec/gsp_codec_rle16_a8.c"
-        "core/src/codec/gsp_codec_rle32.c"
-        "core/src/config/gsp_build_caps.c"
-        "core/src/config/gsp_config_desc.c"
-        "core/src/config/gsp_config.c")
-    list(APPEND gsp_priv_include_dirs "core/priv_include" "core/src/config")
-endif()
+# same-named members from the prebuilt archive.
+#
+# These must enter the link as object files, not as members of COMPONENT_LIB.
+# An archive is scanned left to right and a member is pulled in only when an
+# undefined reference is outstanding at that point. COMPONENT_LIB sits on the
+# link line before gsp_prebuilt, and by then nothing references gsp_codec_*
+# yet (the callers live in the archive too), so archive members were skipped
+# and the prebuilt member won once the archive was reached. Verified on
+# esp32s3 by reading the map: every gsp_codec_* came from
+# prebuilt/esp32s3/libesp-gsp.a although the rebuilt objects were in
+# libesp-gsp.a. An OBJECT library added with
+# target_sources(INTERFACE $<TARGET_OBJECTS:...>) puts the objects on the
+# link line unconditionally, the way esp_gsp_project_config below does, and
+# their definitions are seen before the archive is scanned. The library is
+# created after idf_component_register() below, where it is given the
+# component's own include directories and private requirements.
 if(NOT ESP_GSP_BUILD_PREBUILT AND NOT gsp_use_prebuilt)
     list(APPEND gsp_srcs "adapters/esp_idf/esp_gsp_idf_touch.c")
 endif()
@@ -312,6 +313,36 @@ idf_component_register(
     REQUIRES esp_display_present
     PRIV_REQUIRES ${gsp_priv_requires}
 )
+
+if(CONFIG_ESP_GSP_RECON_CORE)
+    # The same include directories and private requirements the sources would
+    # have had as members of COMPONENT_LIB (see the note above this block's
+    # purpose).
+    add_library(esp_gsp_recon_core OBJECT
+        "core/src/codec/gsp_codec.c"
+        "core/src/codec/gsp_codec_qoi.c"
+        "core/src/codec/gsp_codec_rle16.c"
+        "core/src/codec/gsp_codec_rle16_a8.c"
+        "core/src/codec/gsp_codec_rle32.c"
+        "core/src/config/gsp_build_caps.c"
+        "core/src/config/gsp_config_desc.c"
+        "core/src/config/gsp_config.c")
+    target_include_directories(esp_gsp_recon_core PRIVATE
+        "${CMAKE_CURRENT_LIST_DIR}/include"
+        "${CMAKE_CURRENT_LIST_DIR}/core/priv_include"
+        "${CMAKE_CURRENT_LIST_DIR}/core/src/config"
+        "${CMAKE_BINARY_DIR}/config")
+    target_link_libraries(esp_gsp_recon_core PRIVATE ${gsp_priv_requires})
+    # gsp_codec_rle32.c writes the rectangle fields as two 32-bit words through
+    # a punned pointer: that shape is the reference implementation's (verified
+    # against the archive by disassembly), and -O2's -Werror=strict-aliasing
+    # rejects it. Exempt this one file; the pun is load/store of an lvalue, so
+    # it is well defined in practice with aliasing analysis switched off.
+    set_source_files_properties("core/src/codec/gsp_codec_rle32.c" PROPERTIES
+        COMPILE_OPTIONS "-fno-strict-aliasing")
+    target_sources(${COMPONENT_LIB} INTERFACE
+        $<TARGET_OBJECTS:esp_gsp_recon_core>)
+endif()
 
 if(CONFIG_IDF_TARGET_ESP32S3 AND CONFIG_ESP_GSP_S3_DIRECT_SCRATCH)
     # Redirect only scene transactions. Require the wrapper so an older archive
