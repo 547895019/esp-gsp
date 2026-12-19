@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Espressif Systems (Shanghai) CO LTD
+#
+# SPDX-License-Identifier: LicenseRef-Espressif-Modified-MIT
+#
+# s2_golden — esp32s2 最小配置。
+# 纯 CPU 测试固件：无 WiFi/BT/外设；日志 Warning（热循环不打日志）。
+# 验证目标 = 5 个 codec CU 的行为级等价（A0 + 内存摘要），与 #38 的
+# IROM 边界无关（app 体量极小；golden 向量 ~0.42MB 走 .rodata 不占 IROM）。
+
+CONFIG_IDF_TARGET="esp32s2"
+
+# Flash 4MB 起步（S2 板默认；向量走 .rodata，app 分区 1.5MB 充裕）
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# 分区表（partitions.csv：factory 1.5M + golden data 1.2M）
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# FreeRTOS 常规（单核 S2；任务栈内部 SRAM——纯 CPU 线程无 flash 调用）
+CONFIG_FREERTOS_HZ=1000
+
+# 日志（Warning 起步；golden_main 的 PASS/FAIL 用 printf 走 UART，不受级别门控）
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+CONFIG_LOG_MAXIMUM_LEVEL_WARN=y
+
+# 不需要的默认开启项
+CONFIG_ESP_TASK_WDT_INIT=n
+CONFIG_COMPILER_CXX_EXCEPTIONS=n
+CONFIG_COMPILER_CXX_RTTI=n

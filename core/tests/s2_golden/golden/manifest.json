@@ -1,0 +1,18 @@
+{
+  "generated": "2026-12-18",
+  "fnv_seed": 2166136261,
+  "ref": {
+    "sha256": "10fa72908b92d44a97808a3d5da9ad945196cfa09ead701ac7b807592e6f55d2"
+  },
+  "mine": {
+    "sha256": "0d5cdeee3153636466e1d752789a1824c12e2fb357fb144d02a9ff447ae4827f"
+  },
+  "suites": {
+    "aux": {
+      "vectors": 137,
+      "bytes": 24708,
+      "sha256": "c5e495ccbb8375473f46363f2d725fd3aef7a289ee2c47010cb1bd1284177829"
+    }
+  },
+  "total_vectors": 137
+}
